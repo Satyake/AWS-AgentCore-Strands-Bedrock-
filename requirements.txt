@@ -1,0 +1,24 @@
+# Amazon Bedrock AgentCore Python SDK
+bedrock-agentcore
+
+# Legacy Runtime helper used by the notebook
+bedrock-agentcore-starter-toolkit==0.3.15
+
+# Optional agent framework for building a Strands agent
+strands-agents[openai]
+
+# AWS service clients
+boto3
+
+# Prebuilt tools for Strands agents
+strands-agents-tools
+
+# Load local settings from .env files
+python-dotenv
+
+# Validate agent inputs and outputs
+pydantic
+
+# LangChain and Amazon Bedrock integration
+langchain
+langchain-aws
