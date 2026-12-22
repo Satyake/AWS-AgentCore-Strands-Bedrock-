@@ -73,3 +73,5 @@ tests/
 cdk/
 terraform/
 mcp/lambda/
+
+runtime_info.json

@@ -6,3 +6,4 @@ __pycache__/
 .bedrock_agentcore/
 .ipynb_checkpoints/
 .env.*
+runtime_info.json
