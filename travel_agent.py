@@ -1,22 +1,21 @@
-import os
-from pathlib import Path
-
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from strands import Agent, tool
 from strands.models import BedrockModel
 from strands.models.openai import OpenAIModel
+import boto3
+import json
+
+client=boto3.client("secretsmanager", region_name="us-east-1")
+secrets_response=client.get_secret_value(SecretId="OPENAI_API_KEY")
+
+secret = json.loads(secrets_response["SecretString"])
+OPENAI_API_KEY = secret["OPENAI_API_KEY"]
 
 # Bedrock fallback:
 # model = BedrockModel(model_id="us.amazon.nova-lite-v1:0")
-from dotenv import load_dotenv
-
-load_dotenv(Path(__file__).with_name(".env"), override=False)
-api_key = os.getenv("OPENAI_API_KEY")
-if not api_key or not api_key.strip():
-    raise RuntimeError("Set OPENAI_API_KEY in AgentCore Runtime or in the local .env file.")
-
+from dotenv import dotenv_values
 app = BedrockAgentCoreApp()
-model = OpenAIModel(client_args={"api_key": api_key}, model_id="gpt-4o-mini")
+model = OpenAIModel(client_args={"api_key":OPENAI_API_KEY}, model_id="gpt-4o-mini")
 
 
 # Define basic travel tools for our agent
