@@ -1,0 +1,65 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Aviationstack flight lookup",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.aviationstack.com/v1"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "query",
+        "name": "access_key"
+      }
+    }
+  },
+  "security": [
+    {
+      "ApiKey": []
+    }
+  ],
+  "paths": {
+    "/flights": {
+      "get": {
+        "operationId": "getFlightStatus",
+        "description": "Look up current flights by IATA flight number.",
+        "parameters": [
+          {
+            "name": "flight_iata",
+            "in": "query",
+            "required": true,
+            "description": "IATA flight number such as AC123",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching flights",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
